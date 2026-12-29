@@ -1,0 +1,4 @@
+[2026-12-28 19:14] Unknown (+91-9876543210): Sir aapka KYC pending hai, account 2 ghante mein block ho jayega.
+[2026-12-28 19:16] Unknown (+91-9876543210): Abhi Rs 5000 verification ke liye bhejein: helpdesk.kyc@ybl
+[2026-12-28 19:17] Victim: Maine payment kar diya, UTR 436319284751 hai. Mera Aadhaar 1234 5678 9012 hai.
+[2026-12-28 19:18] Unknown (+91-9876543210): Link kholo refund ke liye: http://secure-kyc-refund.xyz

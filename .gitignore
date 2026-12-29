@@ -1,0 +1,22 @@
+# Secrets (kabhi push mat karna!)
+.env
+*.env
+!.env.example
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.db
+*.sqlite3
+
+# Node / React
+node_modules/
+frontend/dist/
+
+# Uploaded evidence & generated reports
+backend/uploads/
+backend/reports/
+
+# macOS
+.DS_Store
