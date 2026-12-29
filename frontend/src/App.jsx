@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
+import LandingPage from "./LandingPage";
 
 const API = "http://127.0.0.1:5000/api";
 
@@ -15,6 +16,7 @@ export default function App() {
 
   // Auth state
   const [authMode, setAuthMode] = useState("login");
+  const [showAuth, setShowAuth] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -164,11 +166,20 @@ export default function App() {
     return "badge badge-ok";
   };
 
+  if (!token && !showAuth) {
+    return (
+      <LandingPage
+        onSignIn={() => { setAuthMode("login"); setShowAuth(true); }}
+        onRegister={() => { setAuthMode("register"); setShowAuth(true); }}
+      />
+    );
+  }
+
   if (!token) {
     return (
       <div className="auth-wrap">
         <div className="auth-card">
-          <div className="brand">AIDCI Case Desk</div>
+          <div className="brand" style={{cursor:"pointer"}} onClick={() => setShowAuth(false)}>AIDCI Case Desk</div>
           <div className="subtitle">
             Digital Crime Investigation &amp; Forensic Evidence Workspace
           </div>
