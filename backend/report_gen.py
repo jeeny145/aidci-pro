@@ -6,7 +6,7 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 NAVY = colors.HexColor("#0F1E3D")
 GOLD = colors.HexColor("#C9A227")
@@ -142,7 +142,7 @@ def build_case_pdf(case, evidence_list, audit_logs, chain_status, generated_by: 
         tl_rows.append([t_ts, Paragraph(actor, body_style), Paragraph(event, body_style), Paragraph(src, body_style)])
     if len(tl_rows) == 1:
         tl_rows.append(["—", "—", "No timeline events extracted.", "—"])
-    tl_tbl = Table(tl_rows, colWidths=[3.0 * cm, 3.0 * cm, 8.2 * cm, 3.2 * cm])
+    tl_tbl = Table(tl_rows, colWidths=[2.9 * cm, 2.9 * cm, 7.6 * cm, 4.0 * cm])
     tl_tbl.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), NAVY),
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
@@ -172,6 +172,7 @@ def build_case_pdf(case, evidence_list, audit_logs, chain_status, generated_by: 
     story.append(aud_tbl)
 
     # Section 63 BSA Draft Annexure
+    story.append(PageBreak())
     story.append(Paragraph("Annexure: Draft Certificate (Section 63, Bharatiya Sakshya Adhiniyam, 2023)", h2_style))
     story.append(Paragraph(
         "I hereby certify that the electronic records listed in Section 3 above were produced and preserved "
